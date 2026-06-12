@@ -408,6 +408,17 @@ Il gioco si svolge in un sistema solare colonizzato dove l'umanità si è disper
 
 ---
 
+### UTILIZZO STRUMENTI AI
+Per la realizzazione del progetto sono stati utilizzati i seguenti strumenti di AI:
+**Claude Sonnet 4.6** - completamento costruttori, getter, setter; implementazione AudioService e MediaPlayer; creazione commenti e Javadoc; correzione logica dei finali; debug finale; scrittura wiki e README 
+
+**ChatGPT 5** - creazione immagini sprite, ideazione trama, nomi dei personaggi, degli oggetti;
+approfondimento dell'idea di base (videogioco basato su Cowboy Bebop) e adattamento al genere RPG.
+
+**Gemini 3.5 Flash** - correzione e debug dei file .fxml, creazione file bebop.css, modifica layout, font, creazione di bottoni e barre laterali a tema
+
+---
+
 *Cowboy BebOOP — Progetto per Metodologie di Programmazione — Università di Camerino — A.A. 2025/2026*
 
 *See you space cowboy...*
