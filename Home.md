@@ -74,6 +74,11 @@ Quattro tracce audio gestite da `AudioService` — menu, gioco, finali positivi,
 Ogni scena ha uno sfondo specifico per episodio e una facecard del personaggio presente. Le associazioni scena/sprite sono definite nel model tramite `Sprites.java`, non nel controller.
 
 ---
+## Possibile utilizzo su più dispositivi
+
+La separazione tra model/service e controller JavaFX permette di sostituire il layer UI con un'implementazione diversa — ad esempio Spring Boot per web o una UI Android — senza modificare la logica di gioco. Il GameService è completamente indipendente da JavaFX.
+
+
 
 ## Responsabilità Individuate
 
@@ -208,6 +213,7 @@ Il progetto segue un'architettura **MVC + Service + Repository** con chiara sepa
 
 ## Organizzazione dei Dati e Persistenza
 
+
 ### Strutture dati principali
 
 **`WorldState` — `HashMap<String, String>`**
@@ -230,6 +236,8 @@ Lista ordinata delle scelte fatte. Popolata da `EpisodeService.resolveScene()` d
 Il gioco non implementa persistenza su disco — ogni partita è indipendente e lo stato risiede interamente in memoria durante la sessione. Questo è coerente con la natura demo del progetto.
 
 Lo stato viene mantenuto attraverso i cambi di schermata passando il riferimento a `GameService` (che contiene `GameSession`) tra i controller tramite `SceneManager.switchToAndGetController()`.
+
+Una futura estensione potrebbe serializzare GameSession su file JSON o database locale, permettendo il salvataggio e il caricamento della partita. L'architettura a service layer rende questa integrazione localizzata in un nuovo PersistenceService senza modificare il resto del sistema.
 
 ```java
     // Passaggio di stato tra controller
